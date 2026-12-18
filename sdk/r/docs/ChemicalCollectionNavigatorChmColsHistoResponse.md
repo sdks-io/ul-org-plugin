@@ -1,0 +1,14 @@
+# chemicalinsights::ChemicalCollectionNavigatorChmColsHistoResponse
+
+Chemistry navigator collection-type histogram bucket (cipher-chm-cols-histo projection): number of collections per collection tag (type)
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**collectionType** | **character** | Name of tag (collection type); Unspecified groups collections with no domain tag | [optional] 
+**collectionTypeDescription** | **character** | Description of tag | [optional] 
+**weight** | **numeric** | Weight of the collection tag (higher weight &#x3D; higher importance); -1 for the Unspecified bucket | [optional] 
+**collectionCount** | **integer** | Number of collections with this tag | [optional] 
+**projection** | **character** | Projection discriminator identifying this response variant | [Enum: [cipher-chm-cols-histo]] 
+
+

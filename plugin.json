@@ -1,0 +1,13 @@
+{
+  "name": "chemical-insights-api",
+  "displayName": "Chemical Insights API",
+  "version": "0.1.0",
+  "description": "Integrate and consume the APIMatic-generated Chemical Insights API SDK — bundled skills for C#/.NET, Java, Python, R, TypeScript.",
+  "skills": [
+    "./skills/dotnet",
+    "./skills/java",
+    "./skills/python",
+    "./skills/r",
+    "./skills/typescript"
+  ]
+}

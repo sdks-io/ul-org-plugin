@@ -1,0 +1,15 @@
+Package: chemicalinsights
+Title: R Package Client for Chemical Insights API
+Version: 1.0.0
+Author: person("Asif Rashid", email = "asif.rashid@ul.org", role = c("aut", "cre"))
+Maintainer: Asif Rashid <asif.rashid@ul.org>
+Description: The CI API provides programmatic access to public chemical, hazard and exposure data through a set of endpoints.  **Terms of use:** The API is provided as-is, without warranty. Data may change between data versions; check `dataVersion` and `exportDate` on each record. Please keep request rates reasonable and cite Chemical Insights when using the data.
+URL: https://github.com/apimatic/ulri-chemical-insights-r
+BugReports: https://github.com/apimatic/ulri-chemical-insights-r/issues
+Depends: R (>= 3.3)
+Encoding: UTF-8
+License: MIT
+LazyData: true
+Suggests: testthat
+Imports: jsonlite, httr2, R6, base64enc, stringr
+RoxygenNote: 7.2.1

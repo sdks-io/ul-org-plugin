@@ -1,0 +1,241 @@
+#' Create a new ProfilingPodNavigatorWrapperResponse
+#'
+#' @description
+#' POD navigator wrapper response with HTPP and HTTR POD data
+#'
+#' @docType class
+#' @title ProfilingPodNavigatorWrapperResponse
+#' @description ProfilingPodNavigatorWrapperResponse Class
+#' @format An \code{R6Class} generator object
+#' @field httrPODs List of HTTR POD records list(\link{HttrPodNavigatorResponse}) [optional]
+#' @field htppPODs List of HTPP POD records list(\link{HtppPodNavigatorResponse}) [optional]
+#' @field projection  character
+#' @importFrom R6 R6Class
+#' @importFrom jsonlite fromJSON toJSON
+#' @export
+ProfilingPodNavigatorWrapperResponse <- R6::R6Class(
+  "ProfilingPodNavigatorWrapperResponse",
+  public = list(
+    `httrPODs` = NULL,
+    `htppPODs` = NULL,
+    `projection` = NULL,
+
+    #' @description
+    #' Initialize a new ProfilingPodNavigatorWrapperResponse class.
+    #'
+    #' @param projection projection
+    #' @param httrPODs List of HTTR POD records
+    #' @param htppPODs List of HTPP POD records
+    #' @param ... Other optional arguments.
+    initialize = function(`projection`, `httrPODs` = NULL, `htppPODs` = NULL, ...) {
+      if (!missing(`projection`)) {
+        if (!(`projection` %in% c("cipher-pod"))) {
+          stop(paste("Error! \"", `projection`, "\" cannot be assigned to `projection`. Must be \"cipher-pod\".", sep = ""))
+        }
+        if (!(is.character(`projection`) && length(`projection`) == 1)) {
+          stop(paste("Error! Invalid data for `projection`. Must be a string:", `projection`))
+        }
+        self$`projection` <- `projection`
+      }
+      if (!is.null(`httrPODs`)) {
+        stopifnot(is.vector(`httrPODs`), length(`httrPODs`) != 0)
+        sapply(`httrPODs`, function(x) stopifnot(R6::is.R6(x)))
+        self$`httrPODs` <- `httrPODs`
+      }
+      if (!is.null(`htppPODs`)) {
+        stopifnot(is.vector(`htppPODs`), length(`htppPODs`) != 0)
+        sapply(`htppPODs`, function(x) stopifnot(R6::is.R6(x)))
+        self$`htppPODs` <- `htppPODs`
+      }
+    },
+
+    #' @description
+    #' Convert to an R object. This method is deprecated. Use `toSimpleType()` instead.
+    toJSON = function() {
+      .Deprecated(new = "toSimpleType", msg = "Use the '$toSimpleType()' method instead since that is more clearly named. Use '$toJSONString()' to get a JSON string")
+      return(self$toSimpleType())
+    },
+
+    #' @description
+    #' Convert to a List
+    #'
+    #' Convert the R6 object to a list to work more easily with other tooling.
+    #'
+    #' @return ProfilingPodNavigatorWrapperResponse as a base R list.
+    #' @examples
+    #' # convert array of ProfilingPodNavigatorWrapperResponse (x) to a data frame
+    #' \dontrun{
+    #' library(purrr)
+    #' library(tibble)
+    #' df <- x |> map(\(y)y$toList()) |> map(as_tibble) |> list_rbind()
+    #' df
+    #' }
+    toList = function() {
+      return(self$toSimpleType())
+    },
+
+    #' @description
+    #' Convert ProfilingPodNavigatorWrapperResponse to a base R type
+    #'
+    #' @return A base R type, e.g. a list or numeric/character array.
+    toSimpleType = function() {
+      ProfilingPodNavigatorWrapperResponseObject <- list()
+      if (!is.null(self$`httrPODs`)) {
+        ProfilingPodNavigatorWrapperResponseObject[["httrPODs"]] <-
+          self$extractSimpleType(self$`httrPODs`)
+      }
+      if (!is.null(self$`htppPODs`)) {
+        ProfilingPodNavigatorWrapperResponseObject[["htppPODs"]] <-
+          self$extractSimpleType(self$`htppPODs`)
+      }
+      if (!is.null(self$`projection`)) {
+        ProfilingPodNavigatorWrapperResponseObject[["projection"]] <-
+          self$`projection`
+      }
+      return(ProfilingPodNavigatorWrapperResponseObject)
+    },
+
+    extractSimpleType = function(x) {
+      if (R6::is.R6(x)) {
+        return(x$toSimpleType())
+      } else if (!self$hasNestedR6(x)) {
+        return(x)
+      }
+      lapply(x, self$extractSimpleType)
+    },
+
+    hasNestedR6 = function(x) {
+      if (R6::is.R6(x)) {
+        return(TRUE)
+      }
+      if (is.list(x)) {
+        for (item in x) {
+          if (self$hasNestedR6(item)) {
+            return(TRUE)
+          }
+        }
+      }
+      FALSE
+    },
+
+    #' @description
+    #' Deserialize JSON string into an instance of ProfilingPodNavigatorWrapperResponse
+    #'
+    #' @param input_json the JSON input
+    #' @return the instance of ProfilingPodNavigatorWrapperResponse
+    fromJSON = function(input_json) {
+      this_object <- jsonlite::fromJSON(input_json)
+      if (!is.null(this_object$`httrPODs`)) {
+        self$`httrPODs` <- ApiClient$new()$deserializeObj(this_object$`httrPODs`, "array[HttrPodNavigatorResponse]", loadNamespace("chemicalinsights"))
+      }
+      if (!is.null(this_object$`htppPODs`)) {
+        self$`htppPODs` <- ApiClient$new()$deserializeObj(this_object$`htppPODs`, "array[HtppPodNavigatorResponse]", loadNamespace("chemicalinsights"))
+      }
+      if (!is.null(this_object$`projection`)) {
+        if (!is.null(this_object$`projection`) && !(this_object$`projection` %in% c("cipher-pod"))) {
+          stop(paste("Error! \"", this_object$`projection`, "\" cannot be assigned to `projection`. Must be \"cipher-pod\".", sep = ""))
+        }
+        self$`projection` <- this_object$`projection`
+      }
+      self
+    },
+
+    #' @description
+    #' To JSON String
+    #' 
+    #' @param ... Parameters passed to `jsonlite::toJSON`
+    #' @return ProfilingPodNavigatorWrapperResponse in JSON format
+    toJSONString = function(...) {
+      simple <- self$toSimpleType()
+      json <- jsonlite::toJSON(simple, auto_unbox = TRUE, digits = NA, ...)
+      return(as.character(jsonlite::minify(json)))
+    },
+
+    #' @description
+    #' Deserialize JSON string into an instance of ProfilingPodNavigatorWrapperResponse
+    #'
+    #' @param input_json the JSON input
+    #' @return the instance of ProfilingPodNavigatorWrapperResponse
+    fromJSONString = function(input_json) {
+      this_object <- jsonlite::fromJSON(input_json)
+      self$`httrPODs` <- ApiClient$new()$deserializeObj(this_object$`httrPODs`, "array[HttrPodNavigatorResponse]", loadNamespace("chemicalinsights"))
+      self$`htppPODs` <- ApiClient$new()$deserializeObj(this_object$`htppPODs`, "array[HtppPodNavigatorResponse]", loadNamespace("chemicalinsights"))
+      if (!is.null(this_object$`projection`) && !(this_object$`projection` %in% c("cipher-pod"))) {
+        stop(paste("Error! \"", this_object$`projection`, "\" cannot be assigned to `projection`. Must be \"cipher-pod\".", sep = ""))
+      }
+      self$`projection` <- this_object$`projection`
+      self
+    },
+
+    #' @description
+    #' Validate JSON input with respect to ProfilingPodNavigatorWrapperResponse and throw an exception if invalid
+    #'
+    #' @param input the JSON input
+    validateJSON = function(input) {
+      input_json <- jsonlite::fromJSON(input)
+      # check the required field `projection`
+      if (!is.null(input_json$`projection`)) {
+        if (!(is.character(input_json$`projection`) && length(input_json$`projection`) == 1)) {
+          stop(paste("Error! Invalid data for `projection`. Must be a string:", input_json$`projection`))
+        }
+      } else {
+        stop(paste("The JSON input `", input, "` is invalid for ProfilingPodNavigatorWrapperResponse: the required field `projection` is missing."))
+      }
+    },
+
+    #' @description
+    #' To string (JSON format)
+    #'
+    #' @return String representation of ProfilingPodNavigatorWrapperResponse
+    toString = function() {
+      self$toJSONString()
+    },
+
+    #' @description
+    #' Return true if the values in all fields are valid.
+    #'
+    #' @return true if the values in all fields are valid.
+    isValid = function() {
+      # check if the required `projection` is null
+      if (is.null(self$`projection`)) {
+        return(FALSE)
+      }
+
+      TRUE
+    },
+
+    #' @description
+    #' Return a list of invalid fields (if any).
+    #'
+    #' @return A list of invalid fields (if any).
+    getInvalidFields = function() {
+      invalid_fields <- list()
+      # check if the required `projection` is null
+      if (is.null(self$`projection`)) {
+        invalid_fields["projection"] <- "Non-nullable required field `projection` cannot be null."
+      }
+
+      invalid_fields
+    },
+
+    #' @description
+    #' Print the object
+    print = function() {
+      print(jsonlite::prettify(self$toJSONString()))
+      invisible(self)
+    }
+  ),
+  # Lock the class to prevent modifications to the method or field
+  lock_class = TRUE
+)
+## Uncomment below to unlock the class to allow modifications of the method or field
+# ProfilingPodNavigatorWrapperResponse$unlock()
+#
+## Below is an example to define the print function
+# ProfilingPodNavigatorWrapperResponse$set("public", "print", function(...) {
+#   print(jsonlite::prettify(self$toJSONString()))
+#   invisible(self)
+# })
+## Uncomment below to lock the class to prevent modifications to the method or field
+# ProfilingPodNavigatorWrapperResponse$lock()
+
