@@ -3,6 +3,8 @@
   "displayName": "Chemical Insights API",
   "version": "0.1.0",
   "description": "Integrate and consume the APIMatic-generated Chemical Insights API SDK — bundled skills for C#/.NET, Java, Python, R, TypeScript.",
+  "homepage": "https://github.com/sdks-io/ul-org-plugin",
+  "repository": "https://github.com/sdks-io/ul-org-plugin",
   "skills": [
     "./skills/dotnet",
     "./skills/java",
