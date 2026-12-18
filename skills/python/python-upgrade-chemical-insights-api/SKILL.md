@@ -21,12 +21,12 @@ Do the steps in order. Do not use `python-integrate-chemical-insights-api`, `che
 Run this one line. Replace only the `<...>` parts. Use full paths everywhere.
 
 ```
-git -c "alias.sdk-upgrade-diff=! bash '<skill-dir>/scripts/sdk-upgrade-diff.sh'" sdk-upgrade-diff --old <old-sdk> --new <plugin-root>/sdk/python --project <project> --project <tests> --out <out>
+git -c "alias.sdk-upgrade-diff=! bash '<skill-dir>/scripts/sdk-upgrade-diff.sh'" sdk-upgrade-diff --sdk https://github.com/asif-rashid/dp-ci-api-sdk-python --old <old-tag> --new <new-tag> --project <project> --project <tests> --out <out>
 ```
 
 - `<skill-dir>`: the folder that holds this SKILL.md.
-- `<old-sdk>`: the SDK you upgrade from: the `sdk/python/` folder of the plugin copy your project installed the SDK from.
-- `<plugin-root>`: the directory holding `skills/` in this plugin. Its `sdk/python/` folder is the SDK you upgrade to.
+- `<old-tag>`: the tag of the version you upgrade from, the one your project installed.
+- `<new-tag>`: the version you upgrade to.
 - `<project>`: the folder of the code you upgrade. Add one more `--project` for each other folder that uses the SDK, including the tests folder.
 - `<out>`: a new folder in the system temp directory, outside the project. Keep the same `<out>` every time you run the line again.
 
@@ -37,7 +37,7 @@ Rules for this line:
 - Keep the space after `!`. Without it, an interactive bash or zsh reads `!bash` as a history expansion.
 - Do not clone, download or unpack the SDK yourself. The script does it.
 - If the script stops with an error, fix the one thing the error names (a tag, a path, the git version) and run the same line again.
-- If that old folder is gone, ask the user for the old SDK's source, a folder or an archive (`.zip`, `.tar.gz`, `.whl`), and pass its path as `--old`.
+- If you were given the SDK source as folders or archives (`.zip`, `.tar.gz`, `.whl`), drop `--sdk` and pass `--old <old-source-path> --new <new-source-path>`. If there is one folder with an entry per version, pass it as `--sdk <folder>` and keep `--old <old-tag> --new <new-tag>`.
 
 ## 2. Read everything the script wrote
 

@@ -16,7 +16,8 @@ This page owns the SDK's *identity and surface* (install, imports, controllers, 
 | API | Chemical Insights API |
 | Distribution name (what you install) | `chemical-insights-api` — **not on any package index**; installed from source (see *Install*) |
 | Import root (what you import) | `chemical_insights_api` — not the string you install |
-| SDK source | `sdk/python/` inside this plugin — generated with it, nothing to clone |
+| Source repository | https://github.com/asif-rashid/dp-ci-api-sdk-python |
+| Source branch | `0.0.1` |
 | Version | `1.0.0` — re-verify this page after a version bump |
 | Sync client class | `ChemicalInsightsApiClient` (alias `Client`) |
 | Async client class | `AsyncChemicalInsightsApiClient` (alias `AsyncClient`) |
@@ -29,18 +30,18 @@ This page owns the SDK's *identity and surface* (install, imports, controllers, 
 | Typing | ships `py.typed` — **a type error against this SDK is a real contract violation, not noise** |
 | Surface | 194 operations across 37 controllers · 290 models · 30 unions · 31 enums · 194 per-operation error unions |
 
-## Install — from the copy in this plugin
+## Install — from source
 
-Into the same environment your project runs in, install the distribution from the copy inside this plugin, at `sdk/python/` relative to the plugin root (the directory holding `skills/`) — it is not published to a package index:
+Into the same environment your project runs in, install the distribution from its repository, <https://github.com/asif-rashid/dp-ci-api-sdk-python> — it is not published to a package index:
 
 ```bash
-pip install <plugin-root>/sdk/python/
+pip install "chemical-insights-api @ git+https://github.com/asif-rashid/dp-ci-api-sdk-python.git@0.0.1"
 python -c "import chemical_insights_api, pathlib; print(pathlib.Path(chemical_insights_api.__file__).parent)"
 ```
 
 **Run the second line too.** A `pip install` that reports success is not proof the SDK is importable where your project runs. If the probe raises `ModuleNotFoundError`, the install went into a different interpreter: re-run it through the one your project uses (`python -m pip install …`) and probe again. If it prints a path whose contents are not this SDK, what you installed is not this distribution.
 
-Install it as a package, into site-packages. Do not vendor its source into your project, add its directory to `sys.path`, or install it editable (`-e`) from the plugin's copy — an editable install points at that directory, so the next regeneration of this plugin, which replaces that directory wholesale, breaks every import.
+Install it as a package, into site-packages. Do not vendor its source into your project, add its directory to `sys.path`, or install it editable (`-e`) from a throwaway clone — an editable install points at that directory, so deleting the clone breaks every import.
 
 ## Imports — the package splits its surface across four modules
 
@@ -120,9 +121,13 @@ The SDK ships a generated map at its **root** — the directory holding `pyproje
 - **`sdk-map.md`** — the index: constructor keywords, the error model (`ApiError` / `ApiResult` / `RawError`, Case A vs Case B), where models, enums and error aliases live, servers and auth, and links to the operations pages.
 - **`map/operations/<controller>.md`** — one `###` block per operation: verb and route, signature, parameter roles and wire names, both return types, error arms with the status each maps from, and a **Type sources** table naming the module of every *generated* type it mentions.
 
-**Installing the distribution does not give you the map.** `pyproject.toml` ships the `chemical_insights_api/` package only, so `sdk-map.md` and `map/operations/` are absent from the installed package — they live in the SDK's own source tree, which **ships in this plugin** at `sdk/python/`, beside the source the installed package was built from, in lockstep with the code the map describes — there is nothing to clone.
+**Installing the distribution does not give you the map.** `pyproject.toml` ships the `chemical_insights_api/` package only, so `sdk-map.md` and `map/operations/` are absent from the installed package — they live in the SDK's own source tree, at the root of its repository, <https://github.com/asif-rashid/dp-ci-api-sdk-python>, in lockstep with the code the map describes — clone it to a temporary directory, outside the project repo:
 
-Confirm the map comes from the release you installed before you read anything out of it: the copy in this plugin was generated in the same pass as these skills; if the plugin has been updated since you installed, re-run `pip install --force-reinstall --no-deps <plugin-root>/sdk/python/` so the installed package matches it. A map read from any other release describes code you do not have.
+```bash
+git clone --depth 1 --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-python
+```
+
+Confirm the map comes from the release you installed before you read anything out of it: the clone above is pinned to `0.0.1`, the branch this SDK is released from — the repository's default branch may carry a different version. A map read from any other release describes code you do not have.
 
 Every `Source` path on the map is relative to that SDK root, so `chemical_insights_api/models/api_key_request.py` opens as written from there — and the same path resolves inside the installed package, which is where you read a module's body once the map has named it.
 

@@ -16,8 +16,8 @@ Verified against `package.json` and `sdk-map.md` of the package at version `1.0.
 | Fact | Value |
 | --- | --- |
 | API | Chemical Insights API |
-| Package name (what you install, and what you import) | `chemical-insights-api` — **not on npm**; it ships in this plugin (see *Install*) |
-| SDK source | `sdk/typescript/` inside this plugin — nothing to clone |
+| Package name (what you install, and what you import) | `chemical-insights-api` — **not on npm**; built from source (see *Install*) |
+| Source repository | https://github.com/asif-rashid/dp-ci-api-sdk-typescript (branch `0.0.1` — the ref this map documents) |
 | Version | `1.0.0` (API spec version `1.0.0`) |
 | Client class | `ChemicalInsightsApiClient` (`src/client.ts`) |
 | Options type | `ClientOptions` (`src/client-options.ts`) |
@@ -34,17 +34,13 @@ Verified against `package.json` and `sdk-map.md` of the package at version `1.0.
 
 ## Install
 
-Install the package from the copy that ships inside this plugin, at `sdk/typescript/` relative to the plugin root (the directory holding `skills/`), as it is not published to npm:
+Install the package straight from the repository the plugin records for it, as it is not published to npm:
 
 ```bash
-npm --prefix <plugin-root>/sdk/typescript/ install
-npm --prefix <plugin-root>/sdk/typescript/ run build
-npm install <plugin-root>/sdk/typescript/
+npm install git+https://github.com/asif-rashid/dp-ci-api-sdk-typescript#0.0.1
 ```
 
-**That dependency is local to this machine.** `npm install <directory>` records the package in `package.json` and the lockfile as a `file:` path from your project into this plugin's install directory, and links it in `node_modules` to that directory, so the project installs only where this plugin is installed at that path — a teammate needs the plugin installed and all three commands run against their copy, which ships unbuilt and without its dependencies, and a CI runner without the plugin cannot install it. Say so when you hand the work over. A plugin reinstalled or updated somewhere else replaces that directory, so run all three commands again against the new copy.
-
-The installed package carries everything its `files` list packs — `src/`, `sdk-map.md` and the pages under `map/operations/` — so **every lookup on this page works as soon as the install finishes**. The copy ships as source, not pre-built, which is why the commands build it where it sits before installing it.
+The installed package carries everything its `files` list packs — `src/`, `sdk-map.md` and the pages under `map/operations/` — so **every lookup on this page works as soon as the install finishes**. **Make sure the installed package is built**, as the source on GitHub is not pre-built.
 
 Do not vendor its `src/` into your project, point `tsconfig` `paths` at a throwaway clone, or import from `dist/` directly: the `exports` map, the shipped `.d.ts` chain, the dual-dialect resolution and the SDK map in `node_modules` all depend on a real install.
 
@@ -111,7 +107,7 @@ Locate the installed package before you rely on a lookup:
 node -e "console.log(require.resolve('chemical-insights-api/package.json'))"
 ```
 
-Failing that it is at `node_modules/chemical-insights-api/`. **If the resolve fails, or the directory it prints carries no `sdk-map.md`, the map is still in the SDK source this plugin ships** — at `sdk/typescript/`. That is the directory you installed from. Read it there, and if neither route yields a map, mark the fact `UNVERIFIED` and say what would settle it rather than answering from memory.
+Failing that it is at `node_modules/chemical-insights-api/`. **If the resolve fails, or the directory it prints carries no `sdk-map.md`, the map is still in the SDK's own repository** — <https://github.com/asif-rashid/dp-ci-api-sdk-typescript>, branch `0.0.1`. A registry id is a claim on a shared index rather than proof of identity, so it can resolve to an unrelated package or to a release predating the map; the repository is the copy that is this SDK by construction. Read it there, and if neither route yields a map, mark the fact `UNVERIFIED` and say what would settle it rather than answering from memory.
 
 Every `Source` path on the map is relative to that package root (`node_modules/chemical-insights-api/`). An import specifier ending `.js` inside that source is the NodeNext spelling of the sibling `.ts` file.
 

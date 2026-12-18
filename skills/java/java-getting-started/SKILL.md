@@ -14,8 +14,9 @@ This page owns the SDK's *identity and surface* (the dependency, the packages, t
 | Fact | Value |
 | --- | --- |
 | API | Chemical Insights API |
-| Maven coordinates (what you depend on) | `com.chemicalinsightsapi:chemical-insights-api-sdk:1.0.0` — **not on Maven Central**; published to your local Maven repository from the copy in this plugin (see *Install*) |
-| SDK source | `sdk/java/` inside this plugin — generated with it, nothing to clone |
+| Maven coordinates (what you depend on) | `com.chemicalinsightsapi:chemical-insights-api-sdk:1.0.0` — **not on Maven Central**; built from source and published to your local Maven repository (see *Install*) |
+| Source repository | https://github.com/asif-rashid/dp-ci-api-sdk-java |
+| Source branch | `0.0.1` |
 | Version | `1.0.0` — re-verify this page after a version bump |
 | Root package | `com.chemicalinsightsapi` |
 | Client | `ChemicalInsightsApiClient` (`src/main/kotlin/com/chemicalinsightsapi/ChemicalInsightsApiClient.kt`), built only through `ChemicalInsightsApiClient.builder()…build()`; `AutoCloseable` |
@@ -28,12 +29,13 @@ This page owns the SDK's *identity and surface* (the dependency, the packages, t
 | Typing | every signature is typed and every model is immutable — **a compile error against this SDK is a real contract violation, not noise** |
 | Surface | 194 operations in 37 groups · 351 model types · 186 request classes · 194 typed errors |
 
-## Install — from the copy in this plugin
+## Install — from source
 
-Publish the copy inside this plugin, at `sdk/java/` relative to the plugin root (the directory holding `skills/`), to your local Maven repository (`~/.m2/repository`). It is not published to Maven Central. Gradle builds it with a JDK 21 toolchain, and the classes target Java 8.
+Clone the repository to a temporary directory, outside the project repo, and publish the SDK to your local Maven repository (`~/.m2/repository`). Gradle builds it with a JDK 21 toolchain, and the classes target Java 8.
 
 ```bash
-cd <plugin-root>/sdk/java/
+git clone --depth 1 --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-java
+cd dp-ci-api-sdk-java
 sh gradlew publishToMavenLocal
 ```
 
@@ -62,7 +64,7 @@ mvn dependency:tree -Dincludes=com.chemicalinsightsapi:chemical-insights-api-sdk
 
 Run the one for your build tool. If it does not list `com.chemicalinsightsapi:chemical-insights-api-sdk:1.0.0`, the dependency is missing from the configuration the code compiles against, or a repository it needs is not declared.
 
-Depend on it as a library. Do not copy its sources into your project or add the plugin's copy as a source directory — the next regeneration of this plugin, which replaces that directory wholesale, breaks the build.
+Depend on it as a library. Do not copy its sources into your project or add a throwaway clone as a source directory — deleting the clone breaks the build.
 
 ## Packages — import each type from the one that declares it
 
@@ -120,9 +122,13 @@ The SDK ships a generated map at its **root** — the directory holding `build.g
 - **`sdk-map.md`** — the index: the client's builder setters and the retry settings, the error model (the operation's own exception or `RawErrorException`, and `ApiResult`), where models, requests and errors live, servers and auth, and links to the operations pages.
 - **`map/operations/<Group>.md`** — one block per operation: verb and route, its server and credential, the Java signature, the request builder's setters, the `…AsResult` twin, the error type with the status each accessor maps from, and a **Type sources** table naming the file of every type it mentions.
 
-**Adding the dependency does not give you the map.** The artifact carries compiled classes, so `sdk-map.md` and `map/operations/` live only in the SDK's own source tree, which **ships in this plugin** at `sdk/java/`, beside the source the artifact you published was built from, in lockstep with the code the map describes — there is nothing to clone.
+**Adding the dependency does not give you the map.** The artifact carries compiled classes, so `sdk-map.md` and `map/operations/` live only in the SDK's own source tree, at the root of its repository, <https://github.com/asif-rashid/dp-ci-api-sdk-java>, in lockstep with the code the map describes — clone it to a temporary directory, outside the project repo:
 
-Confirm the map comes from the release you depend on before you read anything out of it: the copy in this plugin was generated in the same pass as these skills; if the plugin has been updated since you published it, run `sh gradlew publishToMavenLocal` in `<plugin-root>/sdk/java/` again so your local Maven repository matches it. A map read from any other release describes code you do not have.
+```bash
+git clone --depth 1 --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-java
+```
+
+Confirm the map comes from the release you depend on before you read anything out of it: the clone above is pinned to `0.0.1`, the branch this SDK is released from — the repository's default branch may carry a different version. A map read from any other release describes code you do not have.
 
 Every `Source` path on the map is relative to that SDK root, so `src/main/kotlin/com/chemicalinsightsapi/ChemicalInsightsApiClient.kt` opens as written from there.
 
