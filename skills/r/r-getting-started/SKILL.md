@@ -17,8 +17,8 @@ This page owns the SDK's *identity and surface* (install, the client, API classe
 | --- | --- |
 | API | Chemical Insights API |
 | Package (what you install and `library()`) | `chemicalinsights` — **not on CRAN**; installed from source (see *Install*) |
-| SDK source | `sdk/r/` inside this plugin — the package source tree, with `sdk-map.md` and `map/` beside `DESCRIPTION` |
-| Version | `1.0.0` — re-verify this page after a version bump |
+| SDK source | `sdk/r/` inside this plugin — the package source tree, with `sdk-map.md` and `map/` beside `DESCRIPTION`; published at [asif-rashid/dp-ci-api-sdk-r](https://github.com/asif-rashid/dp-ci-api-sdk-r), tag `0.0.1` = package version |
+| Version | `0.0.1` — re-verify this page after a version bump |
 | Wrapper class | `chemicalinsights_api` — one field per API class, all sharing one `ApiClient` |
 | Client class | `ApiClient` — base path, API keys, timeout, retries, default headers |
 | Auth | **API key** in the `x-api-key` header — `api_keys = list("x-api-key" = ...)` · **API key** in the `api_key` query parameter — `api_keys = list("api_key" = ...)` |
@@ -38,11 +38,11 @@ install.packages("<plugin-root>/sdk/r", repos = NULL, type = "source")
 library(chemicalinsights); packageVersion("chemicalinsights"); find.package("chemicalinsights")
 ```
 
-**Run the last line too.** An install that prints no error is not proof the package loads in the R your project uses: `library()` must succeed, `packageVersion()` must print `1.0.0`, and `find.package()` shows which library it landed in. An `renv` project installs into its own library — run the install inside the project (`renv::install("<plugin-root>/sdk/r")`) and record it in `renv.lock`, or the next `renv::restore()` drops it.
+**Run the last line too.** An install that prints no error is not proof the package loads in the R your project uses: `library()` must succeed, `packageVersion()` must print `0.0.1`, and `find.package()` shows which library it landed in. An `renv` project installs into its own library — run the install inside the project (`renv::install("<plugin-root>/sdk/r")`) and record it in `renv.lock`, or the next `renv::restore()` drops it.
 
 Install it as a package. Do not `source()` its `R/` files into your project or `devtools::load_all()` the plugin's copy: the next regeneration of this plugin replaces that directory wholesale.
 
-The same package is also offered as `chemicalinsights_1.0.0.tar.gz` on the developer portal's R SDK page; install it the same way (`install.packages("chemicalinsights_1.0.0.tar.gz", repos = NULL, type = "source")`).
+The same package is published to GitHub at [asif-rashid/dp-ci-api-sdk-r](https://github.com/asif-rashid/dp-ci-api-sdk-r), each release tagged with its package version. Install that release with `remotes::install_github("asif-rashid/dp-ci-api-sdk-r@0.0.1")` (dependencies come with it). It is also offered as `chemicalinsights_0.0.1.tar.gz` on the developer portal's R SDK page; install that the same way as the plugin copy (`install.packages("chemicalinsights_0.0.1.tar.gz", repos = NULL, type = "source")`). Whichever you use, the tag or file must match the version above.
 
 ## The surface — one wrapper, 37 API classes
 

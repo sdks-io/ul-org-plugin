@@ -7,7 +7,7 @@
 |  |  |
 | --- | --- |
 | Package | `chemicalinsights` |
-| Version | `1.0.0` |
+| Version | `0.0.1` |
 | API spec version | `1.0.0` |
 | Depends | R (>= 3.3) — but `httr2` needs R ≥ 4.1, the real floor |
 | Imports | `jsonlite` · `httr2` · `R6` · `base64enc` · `stringr` |
@@ -43,7 +43,7 @@ hits <- api$chemical_search_api$chemical_search_chemical_by_equal("335-67-1")
 | `max_retry_attempts` | integer | `NULL` — no retries | retries after the first attempt (patched; see below) |
 | `retry_status_codes` | integer vector | `NULL` → `c(429, 503)` | statuses that are retried once `max_retry_attempts` is set |
 | `default_headers` | named character vector | `NULL` | headers added to every request |
-| `user_agent` | character | `"OpenAPI-Generator/1.0.0/r"` | the `User-Agent` header |
+| `user_agent` | character | `"OpenAPI-Generator/0.0.1/r"` | the `User-Agent` header |
 | `username`, `password`, `access_token`, `bearer_token` | character | `NULL` | generator boilerplate: **no operation reads them** — this API authenticates with an API key only |
 
 ### Retries — off by default
