@@ -7,7 +7,7 @@ description: "Load before writing the first call to a Chemical Insights API R SD
 
 ## Find the operation
 
-Look it up, don't guess: `sdk-map.md` lists the 37 API classes and their pages; each page has one block per operation with its route, signature and return type. Operation names are the API's operation IDs in snake_case and are long and irregular (`hazard_search_minimum_bioactivity_by_cichem_id`, `request_api_key`, `get_by_grid_key`); a name you constructed yourself is wrong more often than not. A call to a name that doesn't exist fails with `attempt to apply non-function`.
+Look it up, don't guess: `sdk-map.md` lists the 36 API classes and their pages; each page has one block per operation with its route, signature and return type. Operation names are the API's operation IDs in snake_case and are long and irregular (`hazard_search_minimum_bioactivity_by_cichem_id`, `request_api_key`, `get_by_grid_key`); a name you constructed yourself is wrong more often than not. A call to a name that doesn't exist fails with `attempt to apply non-function`.
 
 ## The argument convention
 

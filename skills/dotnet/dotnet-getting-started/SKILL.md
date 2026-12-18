@@ -17,7 +17,7 @@ Usage companions: `dotnet-client-initialization`, `dotnet-authentication`, `dotn
 | --- | --- |
 | API | Chemical Insights API |
 | NuGet package | *not published to NuGet — see *Install* below* |
-| Source repo | https://github.com/asif-rashid/dp-ci-api-sdk-csharp (branch `0.0.1` — the ref this map documents) |
+| Source repo | https://github.com/asif-rashid/dp-ci-api-sdk-csharp (branch `0.0.2` — the ref this map documents) |
 | Root namespace | `ChemicalInsightsApi` (the `using` namespace) |
 | Client class | `ChemicalInsightsApiClient` |
 | Options class | `ChemicalInsightsApiClientOptions` |
@@ -40,7 +40,7 @@ Models, enums, union types and the generated error types each sit in their own c
 
 ## Install — from source
 
-This SDK is **not published to a package feed**, so there is no `dotnet add package` for it. Build it from its repository — <https://github.com/asif-rashid/dp-ci-api-sdk-csharp>, branch `0.0.1` — and reference the resulting assembly from the project that will call Chemical Insights API, then write the `using` directives from the table above.
+This SDK is **not published to a package feed**, so there is no `dotnet add package` for it. Build it from its repository — <https://github.com/asif-rashid/dp-ci-api-sdk-csharp>, branch `0.0.2` — and reference the resulting assembly from the project that will call Chemical Insights API, then write the `using` directives from the table above.
 
 > **Build against the assembly built from that repository; never copy the SDK source into your repository** — a copy is a fork the map stops describing. The map is read from the read-only **reference clone** (*SDK source* below), never part of the build.
 
@@ -73,18 +73,18 @@ The SDK source is where the map lives, so **getting it is the first step of SDK 
 ```bash
 # Linux/macOS:
 dir="${TMPDIR:-/tmp}/chemical-insights-api-sdk-src/$(date +%Y%m%d-%H%M%S)"
-git clone --filter=blob:none --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-csharp "$dir"
+git clone --filter=blob:none --branch 0.0.2 https://github.com/asif-rashid/dp-ci-api-sdk-csharp "$dir"
 # Reuse "$dir" for the rest of your session (it is your clone path).
 ```
 
 ```powershell
 # Windows (PowerShell):
 $dir = "$env:TEMP\chemical-insights-api-sdk-src\$(Get-Date -Format yyyyMMdd-HHmmss)"
-git clone --filter=blob:none --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-csharp $dir
+git clone --filter=blob:none --branch 0.0.2 https://github.com/asif-rashid/dp-ci-api-sdk-csharp $dir
 # Reuse $dir for the rest of your session (it is your clone path).
 ```
 
-The source you read is branch `0.0.1`: a branch is a moving target, not a pin — it can move after this plugin ships, and then the map you read describes code the package no longer matches. If a name from the map fails to compile, trust the compiler, re-read the source file the map's row names, and report the mismatch; never patch around it from memory.
+The source you read is branch `0.0.2`: a branch is a moving target, not a pin — it can move after this plugin ships, and then the map you read describes code the package no longer matches. If a name from the map fails to compile, trust the compiler, re-read the source file the map's row names, and report the mismatch; never patch around it from memory.
 
 The clone stays in the system temp directory, and `chemical-insights-api-plan.md` never carries its path — the plan must stay portable.
 

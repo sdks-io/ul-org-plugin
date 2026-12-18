@@ -55,7 +55,6 @@
 #' @field hazard_skin_sensitization_api an instance of HazardSkinSensitizationApi
 #' @field hazard_tox_cast_api an instance of HazardToxCastApi
 #' @field platform_api_keys_api an instance of PlatformAPIKeysApi
-#' @field platform_ui_config_api an instance of PlatformUIConfigApi
 #' @importFrom rlang abort
 #' @export
 chemicalinsights_api <- R6::R6Class(
@@ -98,7 +97,6 @@ chemicalinsights_api <- R6::R6Class(
     hazard_skin_sensitization_api = NULL,
     hazard_tox_cast_api = NULL,
     platform_api_keys_api = NULL,
-    platform_ui_config_api = NULL,
     #' Initialize a new chemicalinsights API Class.
     #'
     #' @description
@@ -184,8 +182,6 @@ chemicalinsights_api <- R6::R6Class(
       self$hazard_tox_cast_api <- HazardToxCastApi$new(self$api_client)
 
       self$platform_api_keys_api <- PlatformAPIKeysApi$new(self$api_client)
-
-      self$platform_ui_config_api <- PlatformUIConfigApi$new(self$api_client)
 
     }
   )

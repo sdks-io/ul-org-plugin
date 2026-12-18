@@ -10,7 +10,7 @@ description: "Load before constructing the Chemical Insights API R SDK client or
 Two objects, both R6:
 
 - **`ApiClient`** (`R/api_client.R`) holds the configuration every request reads: `base_path`, `api_keys`, `timeout`, `max_retry_attempts`, `retry_status_codes`, `default_headers`, `user_agent`. It performs each request with `httr2`.
-- **`chemicalinsights_api`** (`R/chemicalinsights_api.R`) is a wrapper with one field per API class — `api$chemical_search_api`, `api$hazard_assessments_api`, 37 in all — each built on the **same** `ApiClient`.
+- **`chemicalinsights_api`** (`R/chemicalinsights_api.R`) is a wrapper with one field per API class — `api$chemical_search_api`, `api$hazard_assessments_api`, 36 in all — each built on the **same** `ApiClient`.
 
 ```r
 library(chemicalinsights)

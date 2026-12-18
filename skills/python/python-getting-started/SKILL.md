@@ -17,7 +17,7 @@ This page owns the SDK's *identity and surface* (install, imports, controllers, 
 | Distribution name (what you install) | `chemical-insights-api` — **not on any package index**; installed from source (see *Install*) |
 | Import root (what you import) | `chemical_insights_api` — not the string you install |
 | Source repository | https://github.com/asif-rashid/dp-ci-api-sdk-python |
-| Source branch | `0.0.1` |
+| Source branch | `0.0.2` |
 | Version | `1.0.0` — re-verify this page after a version bump |
 | Sync client class | `ChemicalInsightsApiClient` (alias `Client`) |
 | Async client class | `AsyncChemicalInsightsApiClient` (alias `AsyncClient`) |
@@ -28,14 +28,14 @@ This page owns the SDK's *identity and surface* (install, imports, controllers, 
 | Python floor | **`>=3.10`** (classifiers list `3.10–3.14`) |
 | Runtime dependencies | `httpx2 (>=2.13.1,<3.0.0)` · `certifi (>=2024.7.4)` · `pydantic[email] (>=2.11.0,<3.0.0)` · `typing-extensions (>=4.13.0,<5.0.0)` |
 | Typing | ships `py.typed` — **a type error against this SDK is a real contract violation, not noise** |
-| Surface | 194 operations across 37 controllers · 290 models · 30 unions · 31 enums · 194 per-operation error unions |
+| Surface | 189 operations across 36 controllers · 283 models · 30 unions · 31 enums · 189 per-operation error unions |
 
 ## Install — from source
 
 Into the same environment your project runs in, install the distribution from its repository, <https://github.com/asif-rashid/dp-ci-api-sdk-python> — it is not published to a package index:
 
 ```bash
-pip install "chemical-insights-api @ git+https://github.com/asif-rashid/dp-ci-api-sdk-python.git@0.0.1"
+pip install "chemical-insights-api @ git+https://github.com/asif-rashid/dp-ci-api-sdk-python.git@0.0.2"
 python -c "import chemical_insights_api, pathlib; print(pathlib.Path(chemical_insights_api.__file__).parent)"
 ```
 
@@ -80,9 +80,9 @@ This SDK has 4 named servers and a single environment, so the constructor takes 
 | Server field | Base URL |
 | --- | --- |
 | `default` | `https://api.chemicalinsights.ul.org` |
-| `secondary` | `http://localhost:9300` |
+| `secondary` | `https://ulri-ci-api-stg-01.azurewebsites.net` |
 | `tertiary` | `https://ulri-ci-api-dev-01.azurewebsites.net` |
-| `quaternary` | `https://ulri-ci-api-stg-01.azurewebsites.net` |
+| `quaternary` | `http://localhost:9300` |
 
 Consequences to state on every contract sheet that touches configuration:
 
@@ -112,7 +112,7 @@ client = Client(api_key_query="<api_key_query>")
 
 ## Controllers
 
-37 controllers, reached as `client.<attr>`. Every controller has an `Async…` peer whose operations have the same names and parameter names and are awaited, their `request_options` being `AsyncRequestOptionsOrDict` — state that once on the sheet rather than a row per async operation. `sdk-map.md`'s **Operations — by controller** table lists each controller's attribute, classes and operation count, and links its page (`map/operations/<controller>.md`), one block per operation.
+36 controllers, reached as `client.<attr>`. Every controller has an `Async…` peer whose operations have the same names and parameter names and are awaited, their `request_options` being `AsyncRequestOptionsOrDict` — state that once on the sheet rather than a row per async operation. `sdk-map.md`'s **Operations — by controller** table lists each controller's attribute, classes and operation count, and links its page (`map/operations/<controller>.md`), one block per operation.
 
 ## SDK map — look up first, open the module second
 
@@ -124,10 +124,10 @@ The SDK ships a generated map at its **root** — the directory holding `pyproje
 **Installing the distribution does not give you the map.** `pyproject.toml` ships the `chemical_insights_api/` package only, so `sdk-map.md` and `map/operations/` are absent from the installed package — they live in the SDK's own source tree, at the root of its repository, <https://github.com/asif-rashid/dp-ci-api-sdk-python>, in lockstep with the code the map describes — clone it to a temporary directory, outside the project repo:
 
 ```bash
-git clone --depth 1 --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-python
+git clone --depth 1 --branch 0.0.2 https://github.com/asif-rashid/dp-ci-api-sdk-python
 ```
 
-Confirm the map comes from the release you installed before you read anything out of it: the clone above is pinned to `0.0.1`, the branch this SDK is released from — the repository's default branch may carry a different version. A map read from any other release describes code you do not have.
+Confirm the map comes from the release you installed before you read anything out of it: the clone above is pinned to `0.0.2`, the branch this SDK is released from — the repository's default branch may carry a different version. A map read from any other release describes code you do not have.
 
 Every `Source` path on the map is relative to that SDK root, so `chemical_insights_api/models/api_key_request.py` opens as written from there — and the same path resolves inside the installed package, which is where you read a module's body once the map has named it.
 
@@ -196,8 +196,8 @@ Beyond the usual signatures and model members, a Python sheet is incomplete with
    1. `save_to(...)` · `read()` · a drained `iter_bytes()` — each consumes and closes. Getting it wrong leaks a connection rather than raising, so the row cites **python-file-handling** for the lifecycle: the async spellings, the single-use rule, and the warning an abandoned response emits.
    2. The raw peer observes the status and headers only — a `Success` carries no body of its own, because on a download the body *is* the payload.
 5. **Required vs `UNSET`** for every model member the task sets.
-6. **The `ApiError.error` union** for each operation in scope, copied from the **Error arms** bullet of its block in `map/operations/` — this SDK has **1 typed error body** across 194 operations, so never assume an arm is shared. Every union ends in `RawError`; an operation with no typed arm is `RawError` alone.
-7. **That a decode failure raises `ResponseDecodeError`, not `ApiError`, in both response modes. And that the 2xx path declares at least one required member on 30 return types, so a truncated body fails to decode there and passes silently everywhere else.** Any sheet row for a call whose result is used must name the members the implementer has to assert on.
+6. **The `ApiError.error` union** for each operation in scope, copied from the **Error arms** bullet of its block in `map/operations/` — this SDK has **1 typed error body** across 189 operations, so never assume an arm is shared. Every union ends in `RawError`; an operation with no typed arm is `RawError` alone.
+7. **That a decode failure raises `ResponseDecodeError`, not `ApiError`, in both response modes. And that the 2xx path declares at least one required member on 29 return types, so a truncated body fails to decode there and passes silently everywhere else.** Any sheet row for a call whose result is used must name the members the implementer has to assert on.
 8. **Retries are on by default** — the sheet says whether this integration keeps, tunes (`retry_options`) or disables them (`max_retries` set to `0`), and for which methods; a write is retried only when the policy names its method.
 9. **Whether logging is on, and how loud** — the sheet says whether this integration raises the `chemical_insights_api` logger, which `logging_options` dumps it turns on — a JSON body is logged as sent — and any per-call `log_level`.
 10. **What limits a whole call.** `timeout` limits only each wait (`python-configuration-resilience`). In async code, state the budget and the one place `asyncio.wait_for` enforces it for every call, and what the boundary returns for its `asyncio.TimeoutError`; in sync code, say there is none.

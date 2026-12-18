@@ -1,6 +1,6 @@
 Package: chemicalinsights
 Title: R Package Client for Chemical Insights API
-Version: 0.0.1
+Version: 0.0.2
 Author: person("Asif Rashid", email = "asif.rashid@ul.org", role = c("aut", "cre"))
 Maintainer: Asif Rashid <asif.rashid@ul.org>
 Description: The CI API provides programmatic access to public chemical, hazard and exposure data through a set of endpoints.  **Terms of use:** The API is provided as-is, without warranty. Data may change between data versions; check `dataVersion` and `exportDate` on each record. Please keep request rates reasonable and cite Chemical Insights when using the data.

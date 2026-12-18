@@ -89,7 +89,7 @@ ProductionUseProjection <- R6::R6Class(
 
 # add to utils.R
 .parse_ProductionUseProjection <- function(vals) {
-  res <- gsub("^\\[|\\]$", "", "[detail, cipher-emission-summary, cipher-prod-vol, CIPHER_EMISSION_SUMMARY, CIPHER_PROD_VOL]")
+  res <- gsub("^\\[|\\]$", "", "[detail, cipher-emission-summary, cipher-prod-vol]")
   unlist(strsplit(res, ", "))
 }
 

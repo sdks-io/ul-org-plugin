@@ -7,7 +7,7 @@
 |  |  |
 | --- | --- |
 | Package | `chemicalinsights` |
-| Version | `0.0.1` |
+| Version | `0.0.2` |
 | API spec version | `1.0.0` |
 | Depends | R (>= 3.3) — but `httr2` needs R ≥ 4.1, the real floor |
 | Imports | `jsonlite` · `httr2` · `R6` · `base64enc` · `stringr` |
@@ -43,7 +43,7 @@ hits <- api$chemical_search_api$chemical_search_chemical_by_equal("335-67-1")
 | `max_retry_attempts` | integer | `NULL` — no retries | retries after the first attempt (patched; see below) |
 | `retry_status_codes` | integer vector | `NULL` → `c(429, 503)` | statuses that are retried once `max_retry_attempts` is set |
 | `default_headers` | named character vector | `NULL` | headers added to every request |
-| `user_agent` | character | `"OpenAPI-Generator/0.0.1/r"` | the `User-Agent` header |
+| `user_agent` | character | `"OpenAPI-Generator/0.0.2/r"` | the `User-Agent` header |
 | `username`, `password`, `access_token`, `bearer_token` | character | `NULL` | generator boilerplate: **no operation reads them** — this API authenticates with an API key only |
 
 ### Retries — off by default
@@ -71,7 +71,7 @@ The conditions come from `rlang::abort(.subclass = "ApiException", ApiException 
 
 Error statuses are **not typed**: every non-2xx arrives the same way whatever the API definition declares for it. Each operation block lists the statuses the definition declares, so you know which to expect; parse the body yourself (`jsonlite::fromJSON(e$ApiException$body)`) to reach `ProblemDetail` fields such as `title`, `detail`, `status`.
 
-## Operations — by API class (37 pages, 194 operations)
+## Operations — by API class (36 pages, 189 operations)
 
 | API class | Accessor | Operations | Page |
 | --- | --- | --- | --- |
@@ -111,48 +111,40 @@ Error statuses are **not typed**: every non-2xx arrives the same way whatever th
 | `HazardSkinSensitizationApi` | `api$hazard_skin_sensitization_api` | 4 | [map/operations/hazard_skin_sensitization_api.md](map/operations/hazard_skin_sensitization_api.md) |
 | `HazardToxCastApi` | `api$hazard_tox_cast_api` | 6 | [map/operations/hazard_tox_cast_api.md](map/operations/hazard_tox_cast_api.md) |
 | `PlatformAPIKeysApi` | `api$platform_api_keys_api` | 1 | [map/operations/platform_api_keys_api.md](map/operations/platform_api_keys_api.md) |
-| `PlatformUIConfigApi` | `api$platform_ui_config_api` | 5 | [map/operations/platform_ui_config_api.md](map/operations/platform_ui_config_api.md) |
 
 ### Decoding — which responses the models read
 
 Which responses decode was settled by calling every read-only operation against production, decoding on, with the package installed. Each block's **Decode** bullet says one of:
 
-- `parses` (137);
+- `parses` (133);
 - `parses into a oneOf wrapper` (42): the response is one of several models, chosen by the `projection` argument. The call returns a wrapper object — `$actual_type` is the name of the model inside, `$actual_instance` the model itself. Read `res$actual_instance$data`; `res$data` is `NULL`. `res$toJSONString()` serializes the model inside, so `jsonlite::fromJSON(res$toJSONString())$data` works the same as for a plain model;
-- `unparseable` (14): the model cannot hold the body (free-form objects, nested arrays, an empty body) and the call aborts with `"Failed to deserialize response"`;
+- `unparseable` (13): the model cannot hold the body (free-form objects, nested arrays, an empty body) and the call aborts with `"Failed to deserialize response"`;
 - `binary body` (1): the structure image.
 
-For an unparseable operation pass `.parse = FALSE` and read the JSON text with `jsonlite::fromJSON()` — that is also the shortest path to a data frame for any operation, and the way to keep fields the models drop. The writes (`/ui-config`, `/apikey/request`) and `POST /hazard/profiling/httr/signature/search/by-cichem-id` (a production `500`) were not decoded; their status is untested.
+For an unparseable operation pass `.parse = FALSE` and read the JSON text with `jsonlite::fromJSON()` — that is also the shortest path to a data frame for any operation, and the way to keep fields the models drop. The write (`/apikey/request`) and `POST /hazard/profiling/httr/signature/search/by-cichem-id` (a production `500`) were not decoded; their status is untested.
 
 ### Calls that need no API key
 
 - `api$chemical_image_api$chemical_get_image_by_cichem_id` (`GET /chemical/image/by-cichem-id/{cichemId}`)
 - `api$platform_api_keys_api$request_api_key` (`POST /apikey/request`)
-- `api$platform_ui_config_api$create_columns` (`POST /ui-config/grid/{gridKey}/columns`)
-- `api$platform_ui_config_api$create_grid` (`POST /ui-config/grid`)
-- `api$platform_ui_config_api$get_all_help_content` (`GET /ui-config/help-content`)
-- `api$platform_ui_config_api$get_all_link_specs` (`GET /ui-config/link-specs`)
-- `api$platform_ui_config_api$get_by_grid_key` (`GET /ui-config/grid/search/by-grid-key/{gridKey}`)
 
 ### Calls that change data
 
 Every other non-GET operation is a search that takes its input as a body. These write:
 
 - `api$platform_api_keys_api$request_api_key` (`POST /apikey/request`)
-- `api$platform_ui_config_api$create_columns` (`POST /ui-config/grid/{gridKey}/columns`)
-- `api$platform_ui_config_api$create_grid` (`POST /ui-config/grid`)
 
 ## Models — where they live, how to build them
 
-348 R6 classes, one file each under `R/` (the file is the class name in snake_case; the map's **Type sources** tables give the exact path). Fields keep the API's **wire names** — camelCase, such as `cichemId` — and are read with `$`, e.g. `hit$cichemId`. Build a request model with `<Class>$new(field = value, ...)`; every model has `toJSONString()`, `toSimpleType()` (a plain list), `fromJSONString(json)` and `print()`. Classes are locked (`lock_class = TRUE`). 29 of them are enums (`<Enum>$new("value")`), but **operations send an enum argument as is: pass the value as a string**.
+341 R6 classes, one file each under `R/` (the file is the class name in snake_case; the map's **Type sources** tables give the exact path). Fields keep the API's **wire names** — camelCase, such as `cichemId` — and are read with `$`, e.g. `hit$cichemId`. Build a request model with `<Class>$new(field = value, ...)`; every model has `toJSONString()`, `toSimpleType()` (a plain list), `fromJSONString(json)` and `print()`. Classes are locked (`lock_class = TRUE`). 29 of them are enums (`<Enum>$new("value")`), but **operations send an enum argument as is: pass the value as a string**.
 
 ## Servers & auth
 
 | Server | `base_path` |
 | --- | --- |
 | prod | `https://api.chemicalinsights.ul.org` |
-| localhost | `http://localhost:9300` |
-| dev | `https://ulri-ci-api-dev-01.azurewebsites.net` |
 | stg | `https://ulri-ci-api-stg-01.azurewebsites.net` |
+| dev | `https://ulri-ci-api-dev-01.azurewebsites.net` |
+| localhost | `http://localhost:9300` |
 
 `ApiClient`'s default `base_path` is the first server above. Auth is an API key, by either of two schemes the operations accept — whichever is set is sent: `api_keys[["x-api-key"]]` (header `x-api-key`) or `api_keys[["api_key"]]` (query parameter `api_key`, which puts the key in URLs and logs — prefer the header). There is no environment-variable fallback: an unset key sends nothing, and the API answers as it does to an anonymous caller.

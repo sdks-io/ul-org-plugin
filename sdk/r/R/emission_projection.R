@@ -89,7 +89,7 @@ EmissionProjection <- R6::R6Class(
 
 # add to utils.R
 .parse_EmissionProjection <- function(vals) {
-  res <- gsub("^\\[|\\]$", "", "[detail, cipher-emission-summary, CIPHER_EMISSION_SUMMARY]")
+  res <- gsub("^\\[|\\]$", "", "[detail, cipher-emission-summary]")
   unlist(strsplit(res, ", "))
 }
 

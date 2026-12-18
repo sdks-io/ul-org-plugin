@@ -17,7 +17,7 @@ Verified against `package.json` and `sdk-map.md` of the package at version `1.0.
 | --- | --- |
 | API | Chemical Insights API |
 | Package name (what you install, and what you import) | `chemical-insights-api` — **not on npm**; built from source (see *Install*) |
-| Source repository | https://github.com/asif-rashid/dp-ci-api-sdk-typescript (branch `0.0.1` — the ref this map documents) |
+| Source repository | https://github.com/asif-rashid/dp-ci-api-sdk-typescript (branch `0.0.2` — the ref this map documents) |
 | Version | `1.0.0` (API spec version `1.0.0`) |
 | Client class | `ChemicalInsightsApiClient` (`src/client.ts`) |
 | Options type | `ClientOptions` (`src/client-options.ts`) |
@@ -30,14 +30,14 @@ Verified against `package.json` and `sdk-map.md` of the package at version `1.0.
 | Runtime dependency | `zod` (`^4.1.0`) — the only one |
 | Module format | dual ESM + CommonJS folder dialects (`dist/esm`, `dist/commonjs`) behind one export |
 | Typing | the package ships its own `.d.ts` — **a type error against this SDK is a real contract violation, not noise** |
-| Surface | 194 operations · 37 resources · 290 models · 31 open enums · 30 unions · 194 per-operation error subclasses |
+| Surface | 189 operations · 36 resources · 283 models · 31 open enums · 30 unions · 189 per-operation error subclasses |
 
 ## Install
 
 Install the package straight from the repository the plugin records for it, as it is not published to npm:
 
 ```bash
-npm install git+https://github.com/asif-rashid/dp-ci-api-sdk-typescript#0.0.1
+npm install git+https://github.com/asif-rashid/dp-ci-api-sdk-typescript#0.0.2
 ```
 
 The installed package carries everything its `files` list packs — `src/`, `sdk-map.md` and the pages under `map/operations/` — so **every lookup on this page works as soon as the install finishes**. **Make sure the installed package is built**, as the source on GitHub is not pre-built.
@@ -46,7 +46,7 @@ Do not vendor its `src/` into your project, point `tsconfig` `paths` at a throwa
 
 ## Imports — one entry, and only one
 
-**Every** public name is re-exported from the package root — the client, `ClientOptions`, 351 model types with the schema value beside each, the error classes, and the runtime types (`ApiPromise`, `Pageable`, `PageableApiResult`, `ApiResult`, `RequestOptions`, `RetryOptions`, `RequestRetryOptions`, `HookOptions`, `BeforeRequestHook`, `AfterResponseHook`, `HookContext`, `Declared`, `Undeclared`, `Schema`, `EnumSchema`, `Encoded`, `JsonValue`).
+**Every** public name is re-exported from the package root — the client, `ClientOptions`, 344 model types with the schema value beside each, the error classes, and the runtime types (`ApiPromise`, `Pageable`, `PageableApiResult`, `ApiResult`, `RequestOptions`, `RetryOptions`, `RequestRetryOptions`, `HookOptions`, `BeforeRequestHook`, `AfterResponseHook`, `HookContext`, `Declared`, `Undeclared`, `Schema`, `EnumSchema`, `Encoded`, `JsonValue`).
 
 ```ts
 import { ChemicalInsightsApiClient, ApiError, ChemicalInsightsApiError } from "chemical-insights-api";
@@ -71,7 +71,7 @@ Consequences to state on every contract sheet that touches configuration:
 
 ## Auth pattern (2 schemes)
 
-Authentication is **per operation**: every operation declares the requirement it enforces and the SDK sends exactly that. Each block on a map page carries an **Auth** bullet, `none` included. There is no client-global switch and no per-call override. 187 of the 194 operations declare a requirement and 7 are public.
+Authentication is **per operation**: every operation declares the requirement it enforces and the SDK sends exactly that. Each block on a map page carries an **Auth** bullet, `none` included. There is no client-global switch and no per-call override. 187 of the 189 operations declare a requirement and 2 are public.
 
 | `ClientOptions` field | Scheme kind | What the SDK sends | Read from when unset |
 | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ Credential functions, scheme composition, 401 re-authentication: `sdk-map.md` §
 
 Resources are **memoized lazy getters** on the client (`client.<attr>`); reach one only through its getter. Its class is exported for its merged namespace — the per-operation request and error types — and for `instanceof`, not for construction.
 
-37 resources: `sdk-map.md` § *Operations — by resource* names every operation, with the page that documents it.
+36 resources: `sdk-map.md` § *Operations — by resource* names every operation, with the page that documents it.
 
 Every operation has the same call shape — `op(request, options?)`, one **flat, channel-blind** request object first and `RequestOptions` (`{ signal, retry, logging, hooks }`) second — and returns `ApiPromise<T, E>`, or `Pageable<TPage, TItem, E>` for a paged operation. No operation is paged — every one of them is a single request.
 
@@ -107,7 +107,7 @@ Locate the installed package before you rely on a lookup:
 node -e "console.log(require.resolve('chemical-insights-api/package.json'))"
 ```
 
-Failing that it is at `node_modules/chemical-insights-api/`. **If the resolve fails, or the directory it prints carries no `sdk-map.md`, the map is still in the SDK's own repository** — <https://github.com/asif-rashid/dp-ci-api-sdk-typescript>, branch `0.0.1`. A registry id is a claim on a shared index rather than proof of identity, so it can resolve to an unrelated package or to a release predating the map; the repository is the copy that is this SDK by construction. Read it there, and if neither route yields a map, mark the fact `UNVERIFIED` and say what would settle it rather than answering from memory.
+Failing that it is at `node_modules/chemical-insights-api/`. **If the resolve fails, or the directory it prints carries no `sdk-map.md`, the map is still in the SDK's own repository** — <https://github.com/asif-rashid/dp-ci-api-sdk-typescript>, branch `0.0.2`. A registry id is a claim on a shared index rather than proof of identity, so it can resolve to an unrelated package or to a release predating the map; the repository is the copy that is this SDK by construction. Read it there, and if neither route yields a map, mark the fact `UNVERIFIED` and say what would settle it rather than answering from memory.
 
 Every `Source` path on the map is relative to that package root (`node_modules/chemical-insights-api/`). An import specifier ending `.js` inside that source is the NodeNext spelling of the sibling `.ts` file.
 
@@ -185,7 +185,7 @@ Beyond the usual signatures and model members, a contract sheet for the Chemical
 3. **The exact request type name per operation**, taken from the **Signature** bullet.
 4. **Every request field with its channel, wire name and default**, because the request object is flat and channel-blind and the SDK fans fields out. An omitted field that has a default is still sent with that default, so a defaulted header shapes the response whether or not the sheet mentions it. Every non-GET operation sends an `Idempotency-Key` header, minted once per call and not on the request object, unless it takes that header as a request field — `typescript-configuration-resilience` has what that key does and does not deduplicate. Any caller-supplied idempotency or request-id field is the only idempotency that spans calls, and `RequestOptions` is `{ signal, retry, logging, hooks }` only; a call's `beforeRequest` hook sees the minted key and can replace it.
 5. **Required vs optional vs required-nullable** for every model member the task sets — `f: T` required, `f?: T` omit the key, `f: T | null` required and nullable.
-6. **The error arms for each operation in scope, with the status each covers — and the warning that arm tags are schema-derived, not status codes.** Every operation rejects with its own `ApiError` subclass narrowed on `err.payload.kind`. A tag comes from the arm's body schema and is resolved per operation, so the same tag means different statuses on different operations, and a shared helper that switches on `kind` across operations is a bug — `typescript-error-handling` has the naming rule, the always-present `"undeclared"` arm and the matcher precedence. 194 of 194 operations declare typed error bodies; the rest reject with the base `ApiError`.
+6. **The error arms for each operation in scope, with the status each covers — and the warning that arm tags are schema-derived, not status codes.** Every operation rejects with its own `ApiError` subclass narrowed on `err.payload.kind`. A tag comes from the arm's body schema and is resolved per operation, so the same tag means different statuses on different operations, and a shared helper that switches on `kind` across operations is a bug — `typescript-error-handling` has the naming rule, the always-present `"undeclared"` arm and the matcher precedence. 189 of 189 operations declare typed error bodies; the rest reject with the base `ApiError`.
 7. **That a malformed or drifted 2xx body rejects with `DecodeError`, not `ApiError`, in both response modes** — and the members the implementer has to assert on, because a thin or truncated body decodes without complaint.
 8. **The retry policy this integration needs.** Retrying is on by default — `ClientOptions.retry` sets it for the client and `RequestOptions.retry` overrides it per call — so the sheet says whether the defaults fit, which writes (if any) join `httpMethodsToRetry`, since a write is repeated only when the policy names its method, and the per-attempt timeout.
 9. **The logging this integration needs.** Logging is off by default — `ClientOptions.logging` sets it for the client and `RequestOptions.logging` sets one call's level — so the sheet says whether it stays off and, where it is on, the level, the logger, and whether headers and the request body are logged (**Sensitive data**, above).

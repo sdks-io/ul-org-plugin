@@ -17,8 +17,8 @@ This page owns the SDK's *identity and surface* (install, the client, API classe
 | --- | --- |
 | API | Chemical Insights API |
 | Package (what you install and `library()`) | `chemicalinsights` — **not on CRAN**; installed from source (see *Install*) |
-| SDK source | `sdk/r/` inside this plugin — the package source tree, with `sdk-map.md` and `map/` beside `DESCRIPTION`; published at [asif-rashid/dp-ci-api-sdk-r](https://github.com/asif-rashid/dp-ci-api-sdk-r), tag `0.0.1` = package version |
-| Version | `0.0.1` — re-verify this page after a version bump |
+| SDK source | `sdk/r/` inside this plugin — the package source tree, with `sdk-map.md` and `map/` beside `DESCRIPTION`; published at [asif-rashid/dp-ci-api-sdk-r](https://github.com/asif-rashid/dp-ci-api-sdk-r), tag `0.0.2` = package version |
+| Version | `0.0.2` — re-verify this page after a version bump |
 | Wrapper class | `chemicalinsights_api` — one field per API class, all sharing one `ApiClient` |
 | Client class | `ApiClient` — base path, API keys, timeout, retries, default headers |
 | Auth | **API key** in the `x-api-key` header — `api_keys = list("x-api-key" = ...)` · **API key** in the `api_key` query parameter — `api_keys = list("api_key" = ...)` |
@@ -26,7 +26,7 @@ This page owns the SDK's *identity and surface* (install, the client, API classe
 | R floor | `DESCRIPTION` says `R (>= 3.3)`, but `httr2` needs **R ≥ 4.1** — that is the real floor |
 | Imports | `httr2` · `R6` · `jsonlite` · `base64enc` · `stringr`; the code also calls `rlang` (installed with `httr2`) |
 | Classes | R6 throughout: API classes, models and enums are `R6::R6Class` generators, called with `$new()` |
-| Surface | 194 operations across 37 API classes · 348 model and enum classes |
+| Surface | 189 operations across 36 API classes · 341 model and enum classes |
 
 ## Install — from the copy in this plugin
 
@@ -38,13 +38,13 @@ install.packages("<plugin-root>/sdk/r", repos = NULL, type = "source")
 library(chemicalinsights); packageVersion("chemicalinsights"); find.package("chemicalinsights")
 ```
 
-**Run the last line too.** An install that prints no error is not proof the package loads in the R your project uses: `library()` must succeed, `packageVersion()` must print `0.0.1`, and `find.package()` shows which library it landed in. An `renv` project installs into its own library — run the install inside the project (`renv::install("<plugin-root>/sdk/r")`) and record it in `renv.lock`, or the next `renv::restore()` drops it.
+**Run the last line too.** An install that prints no error is not proof the package loads in the R your project uses: `library()` must succeed, `packageVersion()` must print `0.0.2`, and `find.package()` shows which library it landed in. An `renv` project installs into its own library — run the install inside the project (`renv::install("<plugin-root>/sdk/r")`) and record it in `renv.lock`, or the next `renv::restore()` drops it.
 
 Install it as a package. Do not `source()` its `R/` files into your project or `devtools::load_all()` the plugin's copy: the next regeneration of this plugin replaces that directory wholesale.
 
-The same package is published to GitHub at [asif-rashid/dp-ci-api-sdk-r](https://github.com/asif-rashid/dp-ci-api-sdk-r), each release tagged with its package version. Install that release with `remotes::install_github("asif-rashid/dp-ci-api-sdk-r@0.0.1")` (dependencies come with it). It is also offered as `chemicalinsights_0.0.1.tar.gz` on the developer portal's R SDK page; install that the same way as the plugin copy (`install.packages("chemicalinsights_0.0.1.tar.gz", repos = NULL, type = "source")`). Whichever you use, the tag or file must match the version above.
+The same package is published to GitHub at [asif-rashid/dp-ci-api-sdk-r](https://github.com/asif-rashid/dp-ci-api-sdk-r), each release tagged with its package version. Install that release with `remotes::install_github("asif-rashid/dp-ci-api-sdk-r@0.0.2")` (dependencies come with it). It is also offered as `chemicalinsights_0.0.2.tar.gz` on the developer portal's R SDK page; install that the same way as the plugin copy (`install.packages("chemicalinsights_0.0.2.tar.gz", repos = NULL, type = "source")`). Whichever you use, the tag or file must match the version above.
 
-## The surface — one wrapper, 37 API classes
+## The surface — one wrapper, 36 API classes
 
 ```r
 library(chemicalinsights)
@@ -88,7 +88,7 @@ client <- ApiClient$new(api_keys = list("x-api-key" = Sys.getenv("CHEMICAL_INSIG
 - `"x-api-key"` → sent as the `x-api-key` header. Prefer it.
 - `"api_key"` → sent as the `api_key` query parameter, which writes the key into every URL and any log that records URLs.
 
-Every operation that requires a key reads both names and sends whichever is set (both, if both are). **Nothing is checked before the call**: a missing, empty or misspelled key sends no credential, and the API answers as it does to an anonymous caller. Seven operations need no key at all; `sdk-map.md` lists them. `r-authentication` covers loading the key and rotating it.
+Every operation that requires a key reads both names and sends whichever is set (both, if both are). **Nothing is checked before the call**: a missing, empty or misspelled key sends no credential, and the API answers as it does to an anonymous caller. Two operations need no key at all; `sdk-map.md` lists them. `r-authentication` covers loading the key and rotating it.
 
 ## SDK map — look up first, open the file second
 

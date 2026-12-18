@@ -38,7 +38,7 @@ client <- ApiClient$new(api_keys = list("x-api-key" = key))
 
 ## Operations that need no key
 
-Seven operations are public in the API definition and carry no auth lines: the structure image (`api$chemical_image_api$chemical_get_image_by_cichem_id`), the UI-config reads and writes, and the API-key request itself. `sdk-map.md` lists them; each block's **Auth** bullet says `none`. A key set on the client is simply not sent on them.
+Two operations are public in the API definition and carry no auth lines: the structure image (`api$chemical_image_api$chemical_get_image_by_cichem_id`) and the API-key request itself. `sdk-map.md` lists them; each block's **Auth** bullet says `none`. A key set on the client is simply not sent on them.
 
 ## Loading the key
 

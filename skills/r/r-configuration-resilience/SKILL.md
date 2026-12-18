@@ -62,7 +62,7 @@ hits <- with_retry(function() api$chemical_search_api$chemical_search_chemical_b
 
 ### ⚠⚠ The same operation arriving twice
 
-A write retried after a timeout, a user double-clicking in Shiny, a pipeline re-run — each can send the same write twice. The API's writes are `POST /apikey/request` (refused with `409` for an email already used) and the `/ui-config` writes (create a grid or columns). Before calling one, record a claim in a store the application owns (a database row with a unique key, a file created with `file.create()` that already exists = refused), and only then call the SDK; release the claim if the API refuses. A read-before-write check is not a claim. Don't put a write behind retries.
+A write retried after a timeout, a user double-clicking in Shiny, a pipeline re-run — each can send the same write twice. The API's only write is `POST /apikey/request` (refused with `409` for an email already used). Before calling one, record a claim in a store the application owns (a database row with a unique key, a file created with `file.create()` that already exists = refused), and only then call the SDK; release the claim if the API refuses. A read-before-write check is not a claim. Don't put a write behind retries.
 
 ## Headers and user agent
 

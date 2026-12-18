@@ -108,7 +108,7 @@ test_that("production search still returns PFOA", {
 })
 ```
 
-Live tests call read operations only. Never call `POST /apikey/request` or the `/ui-config` writes from a test.
+Live tests call read operations only. Never call `POST /apikey/request` from a test.
 
 ## Keeping tests independent of the SDK
 

@@ -16,7 +16,7 @@ This page owns the SDK's *identity and surface* (the dependency, the packages, t
 | API | Chemical Insights API |
 | Maven coordinates (what you depend on) | `com.chemicalinsightsapi:chemical-insights-api-sdk:1.0.0` — **not on Maven Central**; built from source and published to your local Maven repository (see *Install*) |
 | Source repository | https://github.com/asif-rashid/dp-ci-api-sdk-java |
-| Source branch | `0.0.1` |
+| Source branch | `0.0.2` |
 | Version | `1.0.0` — re-verify this page after a version bump |
 | Root package | `com.chemicalinsightsapi` |
 | Client | `ChemicalInsightsApiClient` (`src/main/kotlin/com/chemicalinsightsapi/ChemicalInsightsApiClient.kt`), built only through `ChemicalInsightsApiClient.builder()…build()`; `AutoCloseable` |
@@ -27,14 +27,14 @@ This page owns the SDK's *identity and surface* (the dependency, the packages, t
 | Java floor | **Java 8** — the SDK is Kotlin compiled for Java 8, with a Java-facing API |
 | Runtime dependencies | OkHttp · kotlinx.serialization · the Kotlin standard library — resolved with the SDK |
 | Typing | every signature is typed and every model is immutable — **a compile error against this SDK is a real contract violation, not noise** |
-| Surface | 194 operations in 37 groups · 351 model types · 186 request classes · 194 typed errors |
+| Surface | 189 operations in 36 groups · 344 model types · 183 request classes · 189 typed errors |
 
 ## Install — from source
 
 Clone the repository to a temporary directory, outside the project repo, and publish the SDK to your local Maven repository (`~/.m2/repository`). Gradle builds it with a JDK 21 toolchain, and the classes target Java 8.
 
 ```bash
-git clone --depth 1 --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-java
+git clone --depth 1 --branch 0.0.2 https://github.com/asif-rashid/dp-ci-api-sdk-java
 cd dp-ci-api-sdk-java
 sh gradlew publishToMavenLocal
 ```
@@ -95,9 +95,9 @@ This SDK declares no environments, so the builder has no `environment(…)` sett
 | Server | Base URL |
 | --- | --- |
 | `default_` | `https://api.chemicalinsights.ul.org` |
-| `secondary` | `http://localhost:9300` |
+| `secondary` | `https://ulri-ci-api-stg-01.azurewebsites.net` |
 | `tertiary` | `https://ulri-ci-api-dev-01.azurewebsites.net` |
-| `quaternary` | `https://ulri-ci-api-stg-01.azurewebsites.net` |
+| `quaternary` | `http://localhost:9300` |
 
 Consequences to state on every contract sheet that touches configuration:
 
@@ -113,7 +113,7 @@ Consequences to state on every contract sheet that touches configuration:
 
 ## Operation groups
 
-37 groups, reached as `client.chemicalCollections()`, `client.chemicalDetails()`, `client.chemicalIdentifiers()`, `client.chemicalImage()`, `client.chemicalProperties()`, `client.chemicalReferenceData()`, `client.chemicalSearch()`, `client.exposureCdrConsumer()`, `client.exposureCdrIndustrial()`, `client.exposureCache()`, `client.exposureEmission()`, `client.exposureFunctionalUse()`, `client.exposureHttk()`, `client.exposureIvive()`, `client.exposureIviveInVivo()`, `client.exposureInVitroTk()`, `client.exposureIntake()`, `client.exposureListPresence()`, `client.exposureMedia()`, `client.exposureProducts()`, `client.exposureTkSummary()`, `client.exposureUseDefinitions()`, `client.exposureUseSummary()`, `client.hazardAssayAnnotation()`, `client.hazardAssayBioactivity()`, `client.hazardAssayMc()`, `client.hazardAssaySc()`, `client.hazardAssessments()`, `client.hazardHtpp()`, `client.hazardHttr()`, `client.hazardInVivo()`, `client.hazardModelsSummary()`, `client.hazardOpera()`, `client.hazardSkinSensitization()`, `client.hazardToxCast()`, `client.platformApiKeys()` and `client.platformUiConfig()`. Each group has an async twin on `client.async()` whose operations have the same names and parameters and return a `CompletableFuture` — state that once on the sheet rather than a row per async operation. `sdk-map.md`'s **Operations — by group** table links each group's page (`map/operations/<Group>.md`), one block per operation.
+36 groups, reached as `client.chemicalCollections()`, `client.chemicalDetails()`, `client.chemicalIdentifiers()`, `client.chemicalImage()`, `client.chemicalProperties()`, `client.chemicalReferenceData()`, `client.chemicalSearch()`, `client.exposureCdrConsumer()`, `client.exposureCdrIndustrial()`, `client.exposureCache()`, `client.exposureEmission()`, `client.exposureFunctionalUse()`, `client.exposureHttk()`, `client.exposureIvive()`, `client.exposureIviveInVivo()`, `client.exposureInVitroTk()`, `client.exposureIntake()`, `client.exposureListPresence()`, `client.exposureMedia()`, `client.exposureProducts()`, `client.exposureTkSummary()`, `client.exposureUseDefinitions()`, `client.exposureUseSummary()`, `client.hazardAssayAnnotation()`, `client.hazardAssayBioactivity()`, `client.hazardAssayMc()`, `client.hazardAssaySc()`, `client.hazardAssessments()`, `client.hazardHtpp()`, `client.hazardHttr()`, `client.hazardInVivo()`, `client.hazardModelsSummary()`, `client.hazardOpera()`, `client.hazardSkinSensitization()`, `client.hazardToxCast()` and `client.platformApiKeys()`. Each group has an async twin on `client.async()` whose operations have the same names and parameters and return a `CompletableFuture` — state that once on the sheet rather than a row per async operation. `sdk-map.md`'s **Operations — by group** table links each group's page (`map/operations/<Group>.md`), one block per operation.
 
 ## SDK map — look up first, open the source file second
 
@@ -125,10 +125,10 @@ The SDK ships a generated map at its **root** — the directory holding `build.g
 **Adding the dependency does not give you the map.** The artifact carries compiled classes, so `sdk-map.md` and `map/operations/` live only in the SDK's own source tree, at the root of its repository, <https://github.com/asif-rashid/dp-ci-api-sdk-java>, in lockstep with the code the map describes — clone it to a temporary directory, outside the project repo:
 
 ```bash
-git clone --depth 1 --branch 0.0.1 https://github.com/asif-rashid/dp-ci-api-sdk-java
+git clone --depth 1 --branch 0.0.2 https://github.com/asif-rashid/dp-ci-api-sdk-java
 ```
 
-Confirm the map comes from the release you depend on before you read anything out of it: the clone above is pinned to `0.0.1`, the branch this SDK is released from — the repository's default branch may carry a different version. A map read from any other release describes code you do not have.
+Confirm the map comes from the release you depend on before you read anything out of it: the clone above is pinned to `0.0.2`, the branch this SDK is released from — the repository's default branch may carry a different version. A map read from any other release describes code you do not have.
 
 Every `Source` path on the map is relative to that SDK root, so `src/main/kotlin/com/chemicalinsightsapi/ChemicalInsightsApiClient.kt` opens as written from there.
 
